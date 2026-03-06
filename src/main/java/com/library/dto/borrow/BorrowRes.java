@@ -1,0 +1,23 @@
+package com.library.dto.borrow;
+
+import com.library.entity.Borrow;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDate;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+public class BorrowRes {
+    private LocalDate borrow_date;
+    private LocalDate retrieve_date;
+
+    public BorrowRes(Borrow borrow) {
+        this.borrow_date = borrow.getBorrow_date();
+        this.retrieve_date = getRetrieve_date();
+    }
+}
