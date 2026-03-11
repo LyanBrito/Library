@@ -1,5 +1,6 @@
 package com.library.entity;
 
+import com.library.dto.borrow.BorrowReq;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -25,4 +26,9 @@ public class Borrow {
     @OneToOne
     @MapsId
     private User user;
+
+    public Borrow(BorrowReq req) {
+        this.borrow_date = LocalDate.now();
+        this.retrieve_date = req.getRetrieve_date();
+    }
 }

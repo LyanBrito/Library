@@ -1,5 +1,6 @@
 package com.library.entity;
 
+import com.library.dto.card.CardReq;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -25,4 +26,9 @@ public class Card {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+
+    public Card(CardReq req) {
+        this.emission_date = req.getEmission_date();
+        this.isValid = req.isValid();
+    }
 }
