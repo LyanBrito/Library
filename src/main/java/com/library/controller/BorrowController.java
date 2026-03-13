@@ -17,27 +17,27 @@ public class BorrowController {
 
     @GetMapping("/show")
     public ResponseEntity<?> showAll(){
-        return ResponseEntity.ok(borrowService.showAll());
+        return ResponseEntity.ok(borrowService.showAllBorrows());
     }
 
     @GetMapping("/show/{id}")
     public ResponseEntity<?> showById(@PathVariable Long id) {
-        return ResponseEntity.ok(borrowService.getById(id));
+        return ResponseEntity.ok(borrowService.getBorrowById(id));
     }
 
     @PostMapping("/create/{user_id}")
     public ResponseEntity<?> create(@Valid @RequestBody BorrowReq req, @PathVariable Long user_id) {
-        return ResponseEntity.ok(borrowService.create(req, user_id));
+        return ResponseEntity.ok(borrowService.createBorrow(req, user_id));
     }
 
     @PutMapping("/update/{id}")
     public ResponseEntity<?> update(@Valid @RequestBody BorrowReq req, @PathVariable Long id){
-        return ResponseEntity.ok(borrowService.update(req, id));
+        return ResponseEntity.ok(borrowService.updateBorrow(req, id));
     }
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> deleteById(@PathVariable Long id){
-        return ResponseEntity.ok(borrowService.deleteById(id));
+        return ResponseEntity.ok(borrowService.deleteBorrowById(id));
     }
 }
 

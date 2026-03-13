@@ -23,8 +23,8 @@ public class Borrow {
     @Column(nullable = false)
     private LocalDate retrieve_date;
 
-    @OneToOne
-    @MapsId
+    @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
 
     public Borrow(BorrowReq req) {

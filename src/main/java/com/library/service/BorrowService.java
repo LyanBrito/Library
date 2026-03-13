@@ -22,17 +22,19 @@ public class BorrowService {
         this.userRepo = userRepo;
     }
 
-    public List<Borrow> showAll(){
+    public List<Borrow> showAllBorrows(){
         List<Borrow> borrows = borrowRepo.findAll();
         List<BorrowRes> borrowRes = new ArrayList<>();
+        UserRes userRes = new UserRes();
 
         for (Borrow borrow : borrows) {
-            borrowRes.add(new BorrowRes(borrow));
+            borrowRes.add(new BorrowRes(borrow, userRes));
+            // Eu sei que não faz muito sentido, ainda vou refatorar esse método
         }
         return borrows;
     }
 
-    public String create(BorrowReq req, Long user_id) {
+    public String createBorrow(BorrowReq req, Long user_id) {
         User user = userRepo.findById(user_id).orElseThrow(() -> new RuntimeException("User not found"));
         Borrow borrow = new Borrow(req);
         borrow.setUser(user);
@@ -41,19 +43,20 @@ public class BorrowService {
         return "user";
     }
 
-    public BorrowRes getById(Long id) {
+    public BorrowRes getBorrowById(Long id) {
         Borrow borrow = borrowRepo.findById(id).orElseThrow(() -> new RuntimeException("Borrow not found"));
-        return new BorrowRes(borrow);
+        UserRes userRes = new UserRes(borrow.getUser());
+        return new BorrowRes(borrow, userRes);
     }
 
-    public String update(BorrowReq req, Long id) {
+    public String updateBorrow(BorrowReq req, Long id) {
         Borrow borrow = borrowRepo.findById(id).orElseThrow(() -> new RuntimeException("User not found"));
         borrow.setBorrow_date(req.getBorrow_date());
         borrowRepo.save(borrow);
         return "Updated Successfully";
     }
 
-    public String deleteById(Long id) {
+    public String deleteBorrowById(Long id) {
         Borrow borrow = borrowRepo.findById(id).orElseThrow(() -> new RuntimeException("Borrow not found"));
         if (borrowRepo.existsById(id)) {
             borrowRepo.deleteById(id);

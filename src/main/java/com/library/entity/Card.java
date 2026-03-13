@@ -23,8 +23,8 @@ public class Card {
     @Column(nullable = false)
     private boolean isValid;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
+    @OneToOne
+    @MapsId
     private User user;
 
     public Card(CardReq req) {

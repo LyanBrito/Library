@@ -1,6 +1,7 @@
 package com.library.dto.card;
 
 import com.library.entity.Card;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

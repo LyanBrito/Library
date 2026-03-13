@@ -21,7 +21,7 @@ public class CardController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<?> create(@Valid @RequestBody CardReq req) {
+    public ResponseEntity<?> createCard(@Valid @RequestBody CardReq req) {
         return ResponseEntity.ok(cardService.newCard(req));
     }
 }

@@ -6,7 +6,6 @@ import com.library.entity.User;
 import com.library.repository.UserRepo;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,28 +18,28 @@ public class UserService {
 
     }
 
-    public String create(UserReq req) {
+    public String createUser(UserReq req) {
         User user = new User(req);
         userRepo.save(user);
-        return "user";
+        return "Created user";
     }
 
-    public List<User> showAll(){
+    public List<User> showAllUsers(){
         List<User> users = userRepo.findAll();
-        List<UserRes> userResponseDTO = new ArrayList<>();
+        List<UserRes> userRes = new ArrayList<>();
 
         for (User user : users) {
-            userResponseDTO.add(new UserRes(user));
+            userRes.add(new UserRes(user));
         }
         return users;
     }
 
-    public UserRes getById(Long id) {
+    public UserRes getUserById(Long id) {
         User user = userRepo.findById(id).orElseThrow(() -> new RuntimeException("User not found"));
         return new UserRes(user);
     }
 
-    public String update(UserReq req, Long id) {
+    public String updateUser(UserReq req, Long id) {
         User user = userRepo.findById(id).orElseThrow(() -> new RuntimeException("User not found"));
         user.setName(req.getName());
         user.setEmail(req.getEmail());
@@ -50,8 +49,8 @@ public class UserService {
 
     public String deleteById(Long id) {
         User user = userRepo.findById(id).orElseThrow(() -> new RuntimeException("User not found"));
-        if (userRepo.existsById(id)) {
-            userRepo.deleteById(id);
+        if (userRepo.existsById(user.getId())) {
+            userRepo.deleteById(user.getId());
             return "Deleted Successfully";
         } else {
             return "User not found";

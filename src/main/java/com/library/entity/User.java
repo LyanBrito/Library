@@ -24,9 +24,9 @@ public class User {
     @Column(nullable = false)
     private String email;
 
-    @OneToMany(mappedBy = "user")
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private Card card;
-    @OneToOne
+    @OneToMany(mappedBy = "user")
     private List<Borrow> borrows = new ArrayList<>();
 
 

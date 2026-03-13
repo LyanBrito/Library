@@ -4,7 +4,6 @@ import com.library.dto.user.UserReq;
 import com.library.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,22 +19,22 @@ public class UserController {
 
     @GetMapping("/show")
     public ResponseEntity<?> showAll(){
-        return ResponseEntity.ok(userService.showAll());
+        return ResponseEntity.ok(userService.showAllUsers());
     }
 
     @GetMapping("/show/{id}")
     public ResponseEntity<?> showById(@PathVariable Long id){
-        return ResponseEntity.ok(userService.getById(id));
+        return ResponseEntity.ok(userService.getUserById(id));
     }
 
     @PostMapping("/create")
     public ResponseEntity<?> create(@Valid @RequestBody UserReq req){
-        return ResponseEntity.status(HttpStatus.CREATED).body(userService.create(req));
+        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(req));
     }
 
     @PutMapping("/update/{id}")
     public ResponseEntity<?> showById(@Valid @RequestBody UserReq req, @PathVariable Long id){
-        return ResponseEntity.ok(userService.update(req, id));
+        return ResponseEntity.ok(userService.updateUser(req, id));
     }
 
     @DeleteMapping("/delete/{id}")
