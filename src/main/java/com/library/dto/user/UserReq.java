@@ -15,4 +15,7 @@ public class UserReq {
     private String name;
     @NotNull(message = "You must type an email for the user")
     private String email;
+    @NotNull(message = "the password my nigga")
+    private String password;
+
 }

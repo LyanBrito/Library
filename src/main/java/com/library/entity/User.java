@@ -23,15 +23,17 @@ public class User {
     private String name;
     @Column(nullable = false)
     private String email;
+    @Column(nullable = false)
+    private String password;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private Card card;
     @OneToMany(mappedBy = "user")
     private List<Borrow> borrows = new ArrayList<>();
 
-
     public User(UserReq req) {
         this.name = req.getName();
         this.email = req.getEmail();
+        this.password = req.getPassword();
     }
 }
