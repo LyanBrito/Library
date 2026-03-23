@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -19,19 +20,20 @@ public class UserService {
     }
 
     public String createUser(UserReq req) {
-        User user = new User(req);
-        userRepo.save(user);
-        return "Created user";
+        if (userRepo.existsByEmail(req.getEmail().toLowerCase())) {
+            return "User already exists";
+        }
+        User u = new User(req);
+        userRepo.save(u);
+        return "User successfully created";
     }
 
-    public List<User> showAllUsers(){
+    public List<UserRes> showAllUsers() {
+//        for (User user : users) {
+//            userRes.add(new UserRes(user));
+//        }
         List<User> users = userRepo.findAll();
-        List<UserRes> userRes = new ArrayList<>();
-
-        for (User user : users) {
-            userRes.add(new UserRes(user));
-        }
-        return users;
+        return users.stream().map(UserRes::new).toList();
     }
 
     public UserRes getUserById(Long id) {
